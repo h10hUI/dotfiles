@@ -47,3 +47,5 @@ mise.local.toml
 # environment variables
 .env
 .Brewfile
+
+**/.claude/settings.local.json

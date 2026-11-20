@@ -65,11 +65,16 @@ local function setup()
             if not parser then return end
             parser:parse(true)
             for _, win in ipairs(vim.fn.win_findbuf(args.buf)) do
-              vim.api.nvim_win_call(win, function()
-                local m = vim.wo.foldminlines
-                vim.wo.foldminlines = m + 1
-                vim.wo.foldminlines = m
-              end)
+              if vim.api.nvim_win_is_valid(win)
+                and vim.api.nvim_win_get_buf(win) == args.buf
+                and vim.api.nvim_buf_is_valid(args.buf)
+              then
+                pcall(vim.api.nvim_win_call, win, function()
+                  local m = vim.wo.foldminlines
+                  vim.wo.foldminlines = m + 1
+                  vim.wo.foldminlines = m
+                end)
+              end
             end
           end, 50)
         end
