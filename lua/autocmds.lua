@@ -24,6 +24,14 @@ local function setup()
     end
   })
 
+  -- ファイルタイプ別コメントアウト(ネイティブ gc 用)
+  vim.api.nvim_create_autocmd("FileType", {
+    pattern = "astro",
+    callback = function()
+      vim.bo.commentstring = "{/* %s */}"
+    end
+  })
+
   -- grep後にcwinを表示
   vim.api.nvim_create_autocmd("QuickFixCmdPost", {
     pattern = {"make", "grep", "grepadd", "vimgrep", "vimgrepadd"},
