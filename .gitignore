@@ -49,3 +49,4 @@ mise.local.toml
 .Brewfile
 
 **/.claude/settings.local.json
+.ai-chat
