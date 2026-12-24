@@ -38,3 +38,4 @@ export PATH="$DENO_INSTALL/bin:$PATH"
 
 # bob の設定
 . "$HOME/.local/share/bob/env/env.sh"
+export CLAUDE_CODE_AUTO_COMPACT_WINDOW=786432
